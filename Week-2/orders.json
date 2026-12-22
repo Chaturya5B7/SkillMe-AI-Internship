@@ -1,0 +1,34 @@
+{
+  "ORD-1001": {
+    "status": "shipped",
+    "days_since_purchase": 5
+  },
+  "ORD-1002": {
+    "status": "returned",
+    "days_since_purchase": 12
+  },
+  "ORD-1003": {
+    "status": "delivered",
+    "days_since_purchase": 8
+  },
+  "ORD-1004": {
+    "status": "shipped",
+    "days_since_purchase": 9
+  },
+  "ORD-1005": {
+    "status": "delivered",
+    "days_since_purchase": 45
+  },
+  "ORD-1006": {
+    "status": "delivered",
+    "days_since_purchase": 4
+  },
+  "ORD-1007": {
+    "status": "processing",
+    "days_since_purchase": 2
+  },
+  "ORD-1008": {
+    "status": "delivered",
+    "days_since_purchase": 6
+  }
+}
