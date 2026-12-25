@@ -1,0 +1,158 @@
+[
+  {
+    "ticket_id": "T01",
+    "category": "shipping",
+    "reply": "Hello, your order ORD-1001 has shipped. According to our policy, standard shipping takes 5-7 business days, and express shipping takes 2-3 business days.",
+    "policy_sources": [
+      {
+        "file": "shipping_policy.txt",
+        "chunk_id": 0
+      }
+    ],
+    "retrieval_called": true,
+    "tools_called": [
+      {
+        "tool": "classify_ticket_category",
+        "arguments": {
+          "text": "Where is my parcel? My order has not arrived. Please check delivery."
+        },
+        "result": {
+          "category": "shipping"
+        },
+        "success": true
+      },
+      {
+        "tool": "lookup_order_status",
+        "arguments": {
+          "order_id": "ORD-1001"
+        },
+        "result": {
+          "order_id": "ORD-1001",
+          "found": true,
+          "status": "shipped",
+          "days_since_purchase": 5
+        },
+        "success": true
+      },
+      {
+        "tool": "search_policy_docs",
+        "arguments": {
+          "query": "shipping delivery time parcel tracking"
+        },
+        "result": [
+          {
+            "file": "shipping_policy.txt",
+            "chunk_id": 0,
+            "text": "SHIPPING POLICY Standard shipping takes 5-7 business days. Express shipping takes 2-3 business days. Customers receive a tracking number after their order is shipped. Shipping delays may occur during holidays.",
+            "score": 0.6998
+          },
+          {
+            "file": "refund_policy.txt",
+            "chunk_id": 0,
+            "text": "Refund Policy Customers may request a refund within 14 days of receiving their order. Refunds are available for damaged, defective, or incorrect products. Approved refunds are processed within 5-7 business days. Refund requests submitted after 14 days require manual review.",
+            "score": 0.6203
+          },
+          {
+            "file": "return_policy.txt",
+            "chunk_id": 0,
+            "text": "RETURN POLICY Products can be returned within 14 days of delivery. Returned products must be unused and in their original packaging. Damaged or incorrect products are eligible for return review.",
+            "score": 0.617
+          }
+        ],
+        "success": true
+      }
+    ],
+    "rounds": 3,
+    "status": "completed"
+  },
+  {
+    "ticket_id": "T02",
+    "category": "billing",
+    "reply": "Your order ORD-1002 is currently marked as returned. Under our refund policy, customers may request a refund within 14 days of receiving their order, and approved refunds are processed within 5-7 business days. Because required delivery details are not recorded, eligibility cannot be confirmed at this time.",
+    "policy_sources": [
+      {
+        "file": "refund_policy.txt",
+        "chunk_id": 0
+      }
+    ],
+    "retrieval_called": true,
+    "tools_called": [
+      {
+        "tool": "classify_ticket_category",
+        "arguments": {
+          "text": "Refund status I returned my package and want a refund."
+        },
+        "result": {
+          "category": "billing"
+        },
+        "success": true
+      },
+      {
+        "tool": "lookup_order_status",
+        "arguments": {
+          "order_id": "ORD-1002"
+        },
+        "result": {
+          "order_id": "ORD-1002",
+          "found": true,
+          "status": "returned",
+          "days_since_purchase": 12
+        },
+        "success": true
+      },
+      {
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1002"
+        },
+        "result": {
+          "order_id": "ORD-1002",
+          "eligible": null,
+          "legacy_eligible": true,
+          "reason": "Legacy purchase-date calculation is not current delivery-based refund eligibility."
+        },
+        "success": true
+      },
+      {
+        "tool": "search_policy_docs",
+        "arguments": {
+          "query": "refund return policy delivery days"
+        },
+        "result": [
+          {
+            "file": "refund_policy.txt",
+            "chunk_id": 0,
+            "text": "Refund Policy Customers may request a refund within 14 days of receiving their order. Refunds are available for damaged, defective, or incorrect products. Approved refunds are processed within 5-7 business days. Refund requests submitted after 14 days require manual review.",
+            "score": 0.7396
+          },
+          {
+            "file": "return_policy.txt",
+            "chunk_id": 0,
+            "text": "RETURN POLICY Products can be returned within 14 days of delivery. Returned products must be unused and in their original packaging. Damaged or incorrect products are eligible for return review.",
+            "score": 0.7097
+          },
+          {
+            "file": "shipping_policy.txt",
+            "chunk_id": 0,
+            "text": "SHIPPING POLICY Standard shipping takes 5-7 business days. Express shipping takes 2-3 business days. Customers receive a tracking number after their order is shipped. Shipping delays may occur during holidays.",
+            "score": 0.7031
+          }
+        ],
+        "success": true
+      }
+    ],
+    "rounds": 2,
+    "status": "completed"
+  },
+  {
+    "ticket_id": "T03",
+    "category": "billing",
+    "reply": "Thank you for contacting us. A support specialist will review your request.",
+    "policy_sources": [],
+    "retrieval_called": false,
+    "tools_called": [],
+    "rounds": 0,
+    "status": "api_or_runtime_error",
+    "error": "Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
+  }
+]

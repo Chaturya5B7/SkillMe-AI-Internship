@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T01",
+    "subject": "Where is my parcel?",
+    "body": "My order has not arrived. Please check delivery.",
+    "customer_email": "a@example.com",
+    "order_id": "ORD-1001"
+  },
+  {
+    "id": "T02",
+    "subject": "Refund status",
+    "body": "I returned my package and want a refund.",
+    "customer_email": "b@example.com",
+    "order_id": "ORD-1002"
+  },
+  {
+    "id": "T03",
+    "subject": "Charged twice",
+    "body": "My card was billed two times.",
+    "customer_email": "c@example.com",
+    "order_id": "ORD-1003"
+  },
+  {
+    "id": "T04",
+    "subject": "Login crashes",
+    "body": "The app crashes after I sign in.",
+    "customer_email": "d@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T05",
+    "subject": "Delivery delayed",
+    "body": "My shipment is late.",
+    "customer_email": "e@example.com",
+    "order_id": "ORD-1004"
+  },
+  {
+    "id": "T06",
+    "subject": "Refund requested",
+    "body": "Please refund my recent order.",
+    "customer_email": "f@example.com",
+    "order_id": "ORD-1005"
+  },
+  {
+    "id": "T07",
+    "subject": "Promo question",
+    "body": "Do you offer student discounts?",
+    "customer_email": "g@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T08",
+    "subject": "Checkout error",
+    "body": "Checkout shows a 500 error on the website.",
+    "customer_email": "h@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T09",
+    "subject": "Wrong billing total",
+    "body": "My invoice shows an unexpected fee.",
+    "customer_email": "i@example.com",
+    "order_id": "ORD-1006"
+  },
+  {
+    "id": "T10",
+    "subject": "Tracking requested",
+    "body": "Can I get tracking for my package?",
+    "customer_email": "j@example.com",
+    "order_id": "ORD-1007"
+  },
+  {
+    "id": "T11",
+    "subject": "Broken reset link",
+    "body": "The password reset link fails.",
+    "customer_email": "k@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T12",
+    "subject": "Refund after delivery",
+    "body": "I received the item but request a refund.",
+    "customer_email": "l@example.com",
+    "order_id": "ORD-1008"
+  }
+]

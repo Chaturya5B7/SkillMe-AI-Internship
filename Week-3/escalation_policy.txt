@@ -1,0 +1,9 @@
+ESCALATION POLICY
+
+Unresolved customer complaints should
+be escalated to a support manager.
+
+Refund disputes require manual review.
+
+High-priority customer complaints should
+be forwarded to the escalation team.
